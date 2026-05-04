@@ -1,6 +1,11 @@
-const bodyParser = require("body-parser");
-const { configViewEngine } = require("./config/viewEngine");
-const { connectDB } = require("./config/configdb");
+import express from "express";
+import bodyParser from "body-parser";
+import dotenv from "dotenv";
+import initWebRoutes from "./route/web";
+import { configViewEngine } from "./config/viewEngine";
+import { connectDB } from "./config/configdb";
+
+dotenv.config();
 
 let app = express();
 
@@ -10,7 +15,7 @@ configViewEngine(app);
 initWebRoutes(app);
 connectDB();
 
-let port = process.env.PORT || 6969;
+let port = process.env.PORT || 8080;
 app.listen(port, () => {
   console.log("Backend nodejs is running on the port: " + port);
 });
